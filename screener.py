@@ -101,7 +101,7 @@ WASHED_OUT_HORIZONS = {
 WASHED_OUT_TARGET_WIN_RATE = 90.0
 WASHED_OUT_MODEL_MIN_EVENTS = 10
 
-# ─── PTF-STYLE TECH MOMENTUM MODEL ──────────────────────────────
+# ─── HB Research US Technology Momentum ──────────────────────────────
 # Public PTF framework: technology relative strength, score-weighted names and
 # quarterly reconstitution.  This is a transparent *shadow model*, not a claim
 # to reproduce Nasdaq Dorsey Wright's proprietary Point & Figure score.
@@ -5031,7 +5031,7 @@ def refresh_washed_out_only(upload=True):
 
 
 def refresh_ptf_style_only(upload=True):
-    """Refresh just the live PTF-style panel without rerunning the full dashboard."""
+    """Refresh the HB Research US Technology Momentum panel without rerunning the full dashboard."""
     data_path = Path("data.json")
     if not data_path.exists():
         data_path = Path(__file__).resolve().parent / "data.json"
@@ -5058,7 +5058,7 @@ def refresh_ptf_style_only(upload=True):
     # refresh only adds one model payload.
     data_json = json.dumps(output, ensure_ascii=False, indent=2)
     Path("data.json").write_text(data_json, encoding="utf-8")
-    print(f"Saved: data.json ({len(data_json) // 1024} KB) · PTF-style model refreshed")
+    print(f"Saved: data.json ({len(data_json) // 1024} KB) · HB Research US Technology Momentum refreshed")
     if upload:
         return upload_to_github(data_json)
     print("  GitHub upload skipped by --no-upload")
@@ -5074,7 +5074,7 @@ def main():
     parser.add_argument("--upload-only", action="store_true", help="upload existing local data.json without refreshing data")
     parser.add_argument("--upload-file", help="upload a local website file to the same path on GitHub")
     parser.add_argument("--refresh-washed-out-only", action="store_true", help="refresh only washed-out bottom picker data/history")
-    parser.add_argument("--refresh-ptf-style-only", action="store_true", help="refresh only the live PTF-style momentum panel")
+    parser.add_argument("--refresh-ptf-style-only", action="store_true", help="refresh only the HB Research US Technology Momentum panel")
     parser.add_argument("--skip-insider", action="store_true", help="skip slower OpenInsider scrape")
     args = parser.parse_args()
 

@@ -910,7 +910,7 @@ canvas { display: block; max-width: 100%; background: #fff; border-radius: 4px; 
 <div class="nav-group-content" id="nav-group-momentum">
 <button aria-controls="tab-cg-spxrsi" class="nav-item sub" id="nav-cg-spxrsi" onclick="showTab('cg-spxrsi',this)" type="button">SPX RSI Momentum</button>
 <button aria-controls="tab-cg-spxema" class="nav-item sub" id="nav-cg-spxema" onclick="showTab('cg-spxema',this)" type="button">SPX 9/21 EMA</button>
-<button aria-controls="tab-cg-ptfmodel" class="nav-item sub" id="nav-cg-ptfmodel" onclick="showTab('cg-ptfmodel',this)" type="button">PTF-Style Momentum</button>
+<button aria-controls="tab-cg-ptfmodel" class="nav-item sub" id="nav-cg-ptfmodel" onclick="showTab('cg-ptfmodel',this)" type="button">HB Research US Technology Momentum</button>
 <button aria-controls="tab-cg-dailychg" class="nav-item sub" id="nav-cg-dailychg" onclick="showTab('cg-dailychg',this)" type="button">1-Day % Change</button>
 <button aria-controls="tab-cg-rollret" class="nav-item sub" id="nav-cg-rollret" onclick="showTab('cg-rollret',this)" type="button">Rolling Returns</button>
 <button aria-controls="tab-cg-rethist" class="nav-item sub" id="nav-cg-rethist" onclick="showTab('cg-rethist',this)" type="button">Return Histogram</button>
@@ -1340,11 +1340,11 @@ canvas { display: block; max-width: 100%; background: #fff; border-radius: 4px; 
 <div class="interp-cell info"><div class="interp-title info">Weekly Signal</div><div class="interp-text">Weekly smoothing filters daily noise. The marker is drawn on the confirmation week.</div></div>
 </div>
 </div>
-<!-- PTF-STYLE TECH MOMENTUM -->
+<!-- HB Research US Technology Momentum -->
 <div aria-labelledby="heading-cg-ptfmodel" class="panel cg-page" id="tab-cg-ptfmodel">
 <div class="cg-header"><span class="page-eyebrow">Research / Momentum</span>
-<h1 class="cg-title" id="heading-cg-ptfmodel" tabindex="-1">PTF-Style Tech Momentum Model</h1>
-<div class="cg-sub">Transparent technology momentum shadow portfolio ranked by 3M, 6M and 12M excess return versus SPY. The candidate universe incorporates the current official PTF constituents and updates with ETF rotation.</div>
+<h1 class="cg-title" id="heading-cg-ptfmodel" tabindex="-1">HB Research US Technology Momentum</h1>
+<div class="cg-sub">The model ranks US technology stocks by their 3-, 6- and 12-month excess returns versus SPY. The candidate universe incorporates the current official PTF constituents and updates with ETF rotation.</div>
 <div class="cg-pill loading" id="ptfModelStatus">LOADING MODEL</div>
 </div>
 <div class="signal-bar">
@@ -1352,20 +1352,20 @@ canvas { display: block; max-width: 100%; background: #fff; border-radius: 4px; 
 <div class="signal-bar-divider"></div>
 <div><div class="signal-bar-label">Candidate Universe</div><div class="signal-bar-val" id="ptfModelUniverse">—</div></div>
 <div class="signal-bar-divider"></div>
-<div><div class="signal-bar-label">Official PTF Top-20 Overlap</div><div class="signal-bar-val" id="ptfModelOverlap">—</div></div>
+<div><div class="signal-bar-label">Overlap with PTF’s top 20</div><div class="signal-bar-val" id="ptfModelOverlap">—</div></div>
 <div class="signal-bar-divider"></div>
 <div><div class="signal-bar-label">Next Quarterly Rebalance</div><div class="signal-bar-val" id="ptfModelRebalance">—</div></div>
 </div>
 <div class="cg-chart-box ptf-model-box">
-<div class="cg-chart-header"><span class="cg-chart-title">Current PTF-Style Shadow Portfolio</span></div>
+<div class="cg-chart-header"><span class="cg-chart-title">Current model holdings</span></div>
 <div class="ptf-model-table-wrap">
 <table class="ptf-model-table">
-<thead><tr><th>Rank</th><th>Ticker</th><th>Weight</th><th>Composite</th><th>Excess 3M</th><th>Excess 6M</th><th>Excess 12M</th><th>Official PTF</th></tr></thead>
+<thead><tr><th>Rank</th><th>Ticker</th><th>Weight</th><th>Composite</th><th>Excess 3M</th><th>Excess 6M</th><th>Excess 12M</th><th>PTF holdings</th></tr></thead>
 <tbody id="ptfModelBody"><tr><td colspan="8" style="text-align:center;color:#6b7280;padding:18px">Loading model…</td></tr></tbody>
 </table>
 </div>
 </div>
-<div class="ptf-model-note" id="ptfModelNote">Shadow model only — it is not the proprietary Invesco/Dorsey PTF methodology or a recommendation.</div>
+<div class="ptf-model-note" id="ptfModelNote">Model portfolio for research purposes.</div>
 </div>
 <!-- SPY BINARY RETURNS -->
 <div aria-labelledby="heading-cg-binret" class="panel cg-page" id="tab-cg-binret">
@@ -10779,7 +10779,7 @@ function renderPTFStyleModel(){
     status.textContent="AWAITING REFRESH";status.className="cg-pill active-neut";status.style.cssText="";
     set("ptfModelAsOf","—");set("ptfModelUniverse","—");set("ptfModelOverlap","—");set("ptfModelRebalance","—");
     body.innerHTML=`<tr><td colspan="8" style="text-align:center;color:#666;padding:18px">${model.reason||"Model data will appear after the next screener refresh."}</td></tr>`;
-    if(note)note.textContent="Shadow model only — it is not the proprietary Invesco/Dorsey PTF methodology or a recommendation.";
+    if(note)note.textContent="Model portfolio for research purposes.";
     return;
   }
   const pct=v=>v==null?"—":`${v>=0?"+":""}${Number(v).toFixed(1)}%`;
@@ -10792,7 +10792,7 @@ function renderPTFStyleModel(){
   body.innerHTML=model.holdings.map(h=>{const official=h.in_ptf?`<span style="color:#1D9E75">Yes${h.ptf_weight!=null?` · ${Number(h.ptf_weight).toFixed(1)}%`:""}</span>`:'<span style="color:#555">—</span>';
     return `<tr><td style="color:#6b7280">${h.rank}</td><td style="font-weight:800;color:#111827">${h.ticker}</td><td style="color:#1f2937">${Number(h.weight).toFixed(2)}%</td><td style="color:#d97706">${Number(h.score).toFixed(1)}</td><td style="color:${color(h.excess_3m)}">${pct(h.excess_3m)}</td><td style="color:${color(h.excess_6m)}">${pct(h.excess_6m)}</td><td style="color:${color(h.excess_12m)}">${pct(h.excess_12m)}</td><td>${official}</td></tr>`;
   }).join("");
-  if(note)note.textContent=`${model.method||"3M / 6M / 12M excess return versus SPY"}. Official PTF snapshot: ${model.official_holdings_as_of||"—"}; source: ${model.official_source||"Invesco"}. Shadow model only — not the proprietary Invesco/Dorsey methodology or a recommendation.`;
+  if(note)note.textContent=`${model.method||"3M / 6M / 12M excess return versus SPY"}. Official PTF snapshot: ${model.official_holdings_as_of||"—"}; source: ${model.official_source||"Invesco"}. Model portfolio for research purposes.`;
 }
 function renderMomentum(){
   const idx=document.getElementById("momIdx").value,minSc=parseInt(document.getElementById("momMin").value),sort=document.getElementById("momSort").value,rsiMode=document.getElementById("momRsi").value;
